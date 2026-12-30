@@ -80,6 +80,83 @@ h2 {
     line-height: 1.6;
 }
 
+/* Poster Gallery */
+.poster-gallery-section {
+    overflow: hidden;
+    padding: 20px;
+    border: 1px solid rgba(237, 134, 192, 0.45);
+    border-radius: 18px;
+    background-color: rgba(36, 22, 41, 0.9);
+}
+
+.poster-gallery-section h2 {
+    margin-top: 0;
+}
+
+.poster-gallery-section > p {
+    color: #dbc4d8;
+}
+
+.poster-gallery {
+    overflow: hidden;
+}
+
+.poster-track,
+.poster-group {
+    display: flex;
+    width: max-content;
+}
+
+.poster-track {
+    animation: poster-scroll 70s linear infinite;
+    will-change: transform;
+}
+
+.poster-gallery:hover .poster-track {
+    animation-play-state: paused;
+}
+
+.poster-group {
+    flex: 0 0 auto;
+    gap: 18px;
+    padding-right: 18px;
+}
+
+.poster-group img {
+    display: block;
+    flex: 0 0 clamp(170px, 20vw, 230px);
+    width: clamp(170px, 20vw, 230px);
+    height: 340px;
+    border: 2px solid rgba(237, 134, 192, 0.65);
+    border-radius: 12px;
+    background-color: rgba(30, 21, 36, 0.9);
+    object-fit: contain;
+}
+
+@keyframes poster-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .poster-gallery {
+        overflow-x: auto;
+    }
+
+    .poster-track {
+        animation: none;
+    }
+
+    .poster-group[aria-hidden="true"] {
+        display: none;
+    }
+}
+
 /* Skill Inventory */
 .skill-inventory {
     background-color: rgba(36, 22, 41, 0.82);
